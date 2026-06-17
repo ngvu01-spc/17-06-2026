@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #F3F4F6;       
+            --sidebar-bg: #1F2937;     
+            --text-main: #374151;      
+            --text-muted: #9CA3AF;     
+            --primary: #10B981;        
+            --primary-hover: #059669;
+            --card-bg: #FFFFFF;        
+            --border-color: #E5E7EB;   
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        .toan-bo-trang {
+            display: grid;
+            grid-template-columns: 250px 1fr; 
+            min-height: 100vh;
+        }
+
+        .cot-menu-trai {
+            background-color: var(--sidebar-bg);
+            color: #F9FAFB;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .phan-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .phan-logo i { color: var(--primary); font-size: 26px; }
+
+        .danh-sach-menu { list-style: none; flex-grow: 1; }
+
+        .danh-sach-menu li {
+            padding: 12px 18px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #D1D5DB;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+
+        .danh-sach-menu li:hover, .danh-sach-menu li.active {
+            background-color: rgba(16, 185, 129, 0.15); 
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+
+        .nut-dang-xuat {
+            margin-top: auto;
+            color: #F87171;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+        }
+
+        .nut-dang-xuat:hover { background-color: rgba(248, 113, 113, 0.1); border-radius: 6px; }
+
+        .cot-noi-dung-phai {
+            padding: 25px 35px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .thanh-tren-cung {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .thong-tin-tai-khoan {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .chuong-thong-bao {
+            position: relative;
+            cursor: pointer;
+            color: var(--text-main);
+            font-size: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .chuong-thong-bao .cham-do {
+            position: absolute; top: 0; right: 0;
+            background: #EF4444; color: white;
+            font-size: 10px; padding: 2px 5px; border-radius: 50%;
+        }
+
+        .ho-so-admin { display: flex; align-items: center; gap: 10px; }
+        .ho-so-admin img { width: 40px; height: 40px; border-radius: 8px; } 
+        
+        .phan-thong-ke {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .o-thong-ke {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border-top: 4px solid var(--border-color); 
+        }
+        
+        .o-thong-ke:nth-child(1) { border-top-color: var(--primary); }
+        .o-thong-ke:nth-child(2) { border-top-color: #3B82F6; }
+        .o-thong-ke:nth-child(3) { border-top-color: #F59E0B; }
+        .o-thong-ke:nth-child(4) { border-top-color: #8B5CF6; }
+
+        .chi-tiet-thong-ke h3 { font-size: 26px; margin: 8px 0; color: #111827; }
+        .chi-tiet-thong-ke p { color: var(--text-muted); font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;}
+
+        .phan-danh-sach-sv {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .thanh-cong-cu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .o-tim-kiem {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            width: 220px;
+        }
+
+        .cum-nut-bam { display: flex; gap: 10px; }
+
+        .nut {
+            padding: 8px 15px; border-radius: 6px;
+            border: none; cursor: pointer; font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nut-loc { background-color: var(--bg-color); color: var(--text-main); }
+        .nut-them { background-color: var(--primary); color: white; }
+        .nut-them:hover { background-color: var(--primary-hover); }
+
+        .bang-du-lieu { width: 100%; border-collapse: collapse; text-align: left; }
+        
+        .bang-du-lieu th {
+            color: var(--text-muted);
+            padding: 12px 10px;
+            background-color: #F9FAFB;
+        }
+
+        .bang-du-lieu td {
+            padding: 15px 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chan-trang { text-align: center; padding: 20px 0; color: var(--text-muted); font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <div class="toan-bo-trang">
+        
+        <aside class="cot-menu-trai">
+            <div class="phan-logo">
+                <i class="fa-solid fa-shield"></i>
+                <div>PYU<br><span style="font-size: 12px; font-weight: normal;">UNIVERSITY</span></div>
+            </div>
+            
+            <ul class="danh-sach-menu">
+                <li class="active"><i class="fa-solid fa-house"></i> Dashboard</li>
+                <li><i class="fa-solid fa-user-group"></i> Sinh viên</li>
+                <li><i class="fa-solid fa-chalkboard"></i> Lớp học</li>
+                <li><i class="fa-solid fa-clipboard-list"></i> Điểm danh</li>
+                <li><i class="fa-solid fa-chart-line"></i> Báo cáo</li>
+                <li><i class="fa-solid fa-gear"></i> Cài đặt</li>
+            </ul>
+
+            <div class="nut-dang-xuat">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất
+            </div>
+        </aside>
+
+        <main class="cot-noi-dung-phai">
+            
+            <header class="thanh-tren-cung">
+                <h2 style="color: #111827;">Student Dashboard</h2>
+                <div class="thong-tin-tai-khoan">
+                    <div class="chuong-thong-bao">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="cham-do">3</span>
+                    </div>
+                    <div class="ho-so-admin">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=10B981&color=fff" alt="Avatar">
+                        <div>
+                            <div style="font-weight: bold; font-size: 14px; color: #111827;">Admin</div>
+                            <span style="font-size: 12px; color: var(--text-muted);">Quản trị viên</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="phan-thong-ke">
+                <div class="o-thong-ke">
+                    <div class="chi-tiet-thong-ke">
+                        <p>Tổng sinh viên</p>
+                        <h3>1.200</h3>
+                        <span style="color: var(--primary); font-size: 13px;"><i class="fa-solid fa-arrow-trend-up"></i> 12% so với tháng trước</span>
+                    </div>
+                </div>
+                <div class="o-thong-ke">
+                    <div class="chi-tiet-thong-ke">
+                        <p>Lớp học</p>
+                        <h3>48</h3>
+                        <span style="color: var(--primary); font-size: 13px;"><i class="fa-solid fa-arrow-trend-up"></i> 5% so với tháng trước</span>
+                    </div>
+                </div>
+                <div class="o-thong-ke">
+                    <div class="chi-tiet-thong-ke">
+                        <p>Tỷ lệ chuyên cần</p>
+                        <h3>92.5%</h3>
+                        <span style="color: var(--primary); font-size: 13px;"><i class="fa-solid fa-arrow-trend-up"></i> 3% so với tháng trước</span>
+                    </div>
+                </div>
+                <div class="o-thong-ke">
+                    <div class="chi-tiet-thong-ke">
+                        <p>Giảng viên</p>
+                        <h3>64</h3>
+                        <span style="color: var(--primary); font-size: 13px;"><i class="fa-solid fa-arrow-trend-up"></i> 8% so với tháng trước</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="phan-danh-sach-sv">
+                <div class="thanh-cong-cu">
+                    <h3 style="color: #111827;">Danh sách sinh viên</h3>
+                    <div style="display: flex; gap: 15px;">
+                        <input type="text" class="o-tim-kiem" placeholder="Tìm kiếm sinh viên...">
+                        <div class="cum-nut-bam">
+                            <button class="nut nut-loc"><i class="fa-solid fa-filter"></i> Lọc</button>
+                            <button class="nut nut-them"><i class="fa-solid fa-plus"></i> Thêm sinh viên</button>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="bang-du-lieu">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox"></th>
+                            <th>MSSV</th>
+                            <th>Họ và tên</th>
+                            <th>Lớp</th>
+                            <th>Email</th>
+                            <th>Điểm TB</th>
+                            <th>Chuyên cần</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td style="font-weight: 500;">SV001</td>
+                            <td>Nguyễn Văn A</td>
+                            <td>CNTT1</td>
+                            <td>nguyenvana@example.com</td>
+                            <td>8.5</td>
+                            <td style="color: var(--primary); font-weight: 500;">95%</td>
+                            <td style="cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-ellipsis"></i></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td style="font-weight: 500;">SV002</td>
+                            <td>Trần Thị B</td>
+                            <td>CNTT1</td>
+                            <td>tranthib@example.com</td>
+                            <td>7.8</td>
+                            <td style="color: var(--primary); font-weight: 500;">92%</td>
+                            <td style="cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-ellipsis"></i></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td style="font-weight: 500;">SV003</td>
+                            <td>Lê Văn C</td>
+                            <td>CNTT2</td>
+                            <td>levanc@example.com</td>
+                            <td>8.2</td>
+                            <td style="color: var(--primary); font-weight: 500;">90%</td>
+                            <td style="cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-ellipsis"></i></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td style="font-weight: 500;">SV004</td>
+                            <td>Phạm Thị D</td>
+                            <td>CNTT2</td>
+                            <td>phamthid@example.com</td>
+                            <td>7.5</td>
+                            <td style="color: var(--primary); font-weight: 500;">88%</td>
+                            <td style="cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-ellipsis"></i></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td style="font-weight: 500;">SV005</td>
+                            <td>Hoàng Văn E</td>
+                            <td>CNTT3</td>
+                            <td>hoangvane@example.com</td>
+                            <td>8.9</td>
+                            <td style="color: var(--primary); font-weight: 500;">96%</td>
+                            <td style="cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-ellipsis"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <footer class="chan-trang">
+                &copy; 2024 PYU University. All rights reserved.
+            </footer>
+        </main>
+    </div>
+
+</body>
+</html>
